@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "色数恰为 ℵ₀ 的图有自然数着色，不能通过第二项。色数高于 ℵ₁ 的图无法通过第一项。",
+      "clause": "host-chromatic-number",
+      "conclusion": "两个条件共同推出宿主色数恰为 ℵ₁。反过来，达到色数的着色可转到该代表类型，而可数着色会与最小性矛盾。",
+      "definitions": "正常着色使相邻顶点取得不同颜色。对颜色集使用单射重新命名颜色会保留这个条件，因而可按颜色集基数比较。",
+      "dependencies": "Mathlib 的 Coloring 是到颜色集上的完全图的同态。基数序中 ℵ₁ 是 ℵ₀ 的后继，排除了两者间存在其他候选色数。",
+      "hypotheses": "存在以 ℵ₁ 的代表类型为颜色集的着色给出色数上界。不存在以自然数为颜色集的着色排除色数至多 ℵ₀。",
+      "nonvacuity": "取 ℵ₁ 个顶点的完全图。每两个不同顶点相邻，任何正常着色在全部顶点上都是单射，恰需 ℵ₁ 色。",
+      "quantifiers": "先对顶点类型 V 和其上的简单图 G 全称量化。蕴含的后件只要求满足两条着色条件的宿主提供门槛。",
+      "scope_and_credit": "原刊第 4 问明写 ℵ₁ 色数，限制的是宿主的色数。原句和固定声明都没有要求宿主必须恰有 ℵ₁ 个顶点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "严格门槛 n_G=0 时，每个四色数图都满足围长条件，因为此类简单图一定含圈且圈长至少三。",
+      "clause": "threshold-depends-on-host",
+      "conclusion": "若某宿主可用 g，则任何较大的 g 仍可用，因为通过较大围长下界的候选也是原来必须嵌入的候选。",
+      "definitions": "门槛为自然数，对候选图最短圈的边数施加下界。它是围长参数，候选图的顶点数不参与门槛判定。",
+      "dependencies": "门槛的存在性用到自然数的离散次序。文字门槛加一给出 Lean 下界，Lean 下界 g 可直接作为文字的严格门槛。",
+      "hypotheses": "一个门槛只有在其后所有同时满足有限、四色数和围长条件的 H 都有副本时才合格。逐图挑选门槛会改变命题。",
+      "nonvacuity": "对任意固定宿主和任意自然数门槛，围长任意大的有限四色数图给出至少一个待嵌入候选，增大门槛仍留下待检图。",
+      "quantifiers": "宿主 G 在外层，存在量词选 g，随后才全称量化 H。因此 g 可依赖 G，且同一 g 用于这个 G 的每个候选。",
+      "scope_and_credit": "原刊使用 n_G 的下标且写了 all。固定 Formal Conjectures 注释明说门槛可依赖 G，并把这个选择放在全称 H 之前。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空顶点集也满足 Finite，但空图可用零色。顶点少于四时，以每个顶点各自为颜色可以给出至多三色的着色。",
+      "clause": "finite-candidate",
+      "conclusion": "每个合格的有限图都必须嵌入，包括断开图。断开候选的不同分量所取的顶点像必须两两不交，才能构成一个单射。",
+      "definitions": "Finite W 表示 W 的元素总数有限。对简单图而言这也保证无向边数至多为顶点数取二的组合数。",
+      "dependencies": "每个有限顶点集都可双射到某个 Fin n。由双射搬运邻接关系、正常着色和圈，可同时保持色数、围长及存在副本的结论。",
+      "hypotheses": "候选的有限性和色数四是独立条件。举例说，给 K₄ 添加无限多个孤立点仍恰用四色，但它已经超出有限版。",
+      "nonvacuity": "给定围长门槛，从色数至少四的有限高围长图中取色数仍至少四的最小诱导子图。补回一个顶点只需新增一色，所得候选恰需四色。",
+      "quantifiers": "在给定 G 及其门槛后，全称量化每个具有 Finite 实例的顶点类型 W 和其上的每个简单图 H。",
+      "scope_and_credit": "有限性来自固定 Formal Conjectures 第 62 题的高围长变体。原刊的范围没有明写，有限版成立也不会直接给出无限图的副本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K₄ 恰需四色，是否合格还取决于围长门槛。K₅ 至少需五色，奇圈恰需三色，两者均由色数等式排除。",
+      "clause": "candidate-chromatic-number",
+      "conclusion": "同构于候选 H 的子图具有 H 的四色数。宿主在同一像顶点集上取全部边时，得到的诱导图可能比该副本需要更多颜色。",
+      "definitions": "Mathlib 的 chromaticNumber 取使图可着色的有限颜色数在扩展自然数中的下确界。有限图自着色使这个集合非空，最小值是通常的有限色数。",
+      "dependencies": "固定 Formal Conjectures 用基数色数。候选有限时，任何正常着色的有效颜色至多和顶点一样多，基数最小值与有限颜色数最小值一致。",
+      "hypotheses": "恰为四色等价于可用四色正常着色且不可用三色正常着色。可用一色或二色的图也能用三色，因此同样被排除。",
+      "nonvacuity": "围长限制不迫使候选可三着色。由任意高围长的有限高色数图取临界诱导子图，可保住围长限制并使色数降到恰为四。",
+      "quantifiers": "对于已量化的每个 H，色数等于四是得出副本结论的前提。它不另行量化宿主中的着色或指定一套颜色。",
+      "scope_and_credit": "原刊明确写 4-chromatic。末句提及的旧三色结果经 Reiher 定理 3.19 核实为充分长奇圈的出现，奇圈的色数与本条不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若围长等于 n_G，则不通过文字条件，等于 n_G+1 即通过。若 Lean 取 g=0，四色数候选围长至少三，可用 n_G=0 保持逐图判定。",
+      "clause": "strict-girth-bound",
+      "conclusion": "反向可令文字门槛 n_G=g。任何超过 n_G 的候选均满足 Lean 的 g≤girth(H)，故得到同一目标命题要求的副本。",
+      "definitions": "四色数候选至少有一圈，所以围长是所有圈长的最小值。即便原词 circuit 允许顶点重复，闭迹含有不长于它的简单圈，最小长度也相同。",
+      "dependencies": "Mathlib 用 0 表示无圈图的自然数围长。对有限森林按各分量的根距离奇偶二着色，说明该约定不会改变四色数候选的判定。",
+      "hypotheses": "在自然数上 girth(H)>n_G 当且仅当 n_G+1≤girth(H)。因此用 g=n_G+1 可把文字的严格界原样译成 Lean 的下界判定。",
+      "nonvacuity": "有限高色数图中取诱导子图不会产生原图没有的圈。因此从围长大于给定门槛的图得到的最小四色数候选仍在门槛之上。",
+      "quantifiers": "对同一宿主门槛的要求适用于每个候选的所有圈。存在一个长度不超过 n_G 的圈，就足以使该候选不满足围长前提。",
+      "scope_and_credit": "原刊扫描显示圈长后是严格大于号及带宿主下标的 n_G。固定声明对 H.girth 写非严格下界，两种写法通过门槛换元对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果宿主在两个像顶点之间另有一条边，可在选取子图的边集时省去这条边。因此宿主中存在额外边也允许得到副本。",
+      "clause": "subgraph-copy",
+      "conclusion": "SimpleGraph.IsContained H G 的方向是 G 包含 H。若先给一个同构的子图，把同构与子图到 G 的包含映射复合，就取得所需副本。",
+      "definitions": "保边顶点单射把 H 的每条边送到 G 的边。像顶点加上像边组成 G 的子图，原单射到这个子图给出图同构。",
+      "dependencies": "固定 Mathlib 定义将 IsContained 展开为 Nonempty (Copy H G)，Copy 携带保边同态和单射性，与上游 ⊑ 的参数顺序吻合。",
+      "hypotheses": "一张副本须同时保全候选的全部边并区分所有顶点。仅有保边同态可能把不相邻顶点重合，无法保证所求子图。",
+      "nonvacuity": "ℵ₁ 个顶点的完全图能接纳任意有限顶点集的单射，其全部不同顶点对相邻，所以每张有限简单图在其中都有这种副本。",
+      "quantifiers": "对每个合格 H 要有至少一个从 H 到已固定 G 的副本。不同候选的顶点单射可以各自选择，允许复用宿主顶点。",
+      "scope_and_credit": "此处的结论逐一要求同一宿主包含门槛后的所有候选。Reiher 第 3.21 问则要求对两个不可数色数宿主找到一个共同有限四色数图。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "89db875775d8156b8915aab861c2a475723b7bfb1dd6719d7d0e6609ef9e6095",
+  "repository": "lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth",
+  "reviewer_operation": "site-review-nWdsUmh87A38Ts-_uJj7Ctu9FCXt00rY-jwJOPAqFdU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊倒数第二句的每个数学条件在有限版都有对应。ℵ₁ 色数限定宿主，宿主先于门槛，所有候选共用该门槛，四色数是等式，圈长条件为严格不等式，包含是保边单射。固定 Formal Conjectures 声明补明 H 有限并保持这些关系。有限版为真时，每个宿主都含门槛以上的全部有限候选。其否定则需要一个固定的 ℵ₁ 色数宿主，使每个门槛都有一个缺失的有限四色数高围长图。任意顶点基数的读法会允许给合格 H 添加多于宿主顶点数的孤立点，保留色数和围长却使单射不可能。这个读法的反例不判定有限版，也不能确定 Erdős 隐含的顶点范围。",
+  "source_digest": "c14e097b7cf137af345e61ea7ab4df45c0202f6222e31e987cf406266621a720",
+  "target_id": "proposition"
+}
