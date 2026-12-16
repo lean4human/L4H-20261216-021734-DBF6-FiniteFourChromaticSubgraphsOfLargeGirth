@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cd02dbde17abd9728bd40e9a52ccb2f35c27a57874273102982b1f6d739d35cc",
-      "source": {
-        "revision": "fefec1b91425a86043257f12da3fdc151a838553",
-        "path": "README.md",
-        "sha256": "c14e097b7cf137af345e61ea7ab4df45c0202f6222e31e987cf406266621a720",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 224, Problem 4, penultimate sentence. Explicit finite version in Formal Conjectures, Erdős Problem 62, large girth variant.",
-        "prior_credit": "Paul Erdős proposed the high-girth embedding conjecture. Formal Conjectures explicitly states the finite version. Erdős, Hajnal, and Shelah proved that every graph of uncountable chromatic number contains all sufficiently long odd cycles."
-      },
       "reading": {
         "en": {
           "statement": "For every simple graph $G$ with $\\chi(G)=\\aleph_1$, does there exist a natural number $n_G$ such that every finite simple graph $H$ with $\\chi(H)=4$ and $\\operatorname{girth}(H)>n_G$ is isomorphic to a subgraph of $G$?",
@@ -35,7 +23,43 @@
           "title": "色数为四的有限高围长图的嵌入（Erdős 第 62 题）",
           "value": "有限版询问每个宿主图能否选定一个门槛，使围长超过门槛的每个色数为四的有限图都在其中有子图副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "简单森林可二着色，所以四色数候选必有圈且围长至少三。若要求逐图的门槛判定相同，g>0 时取 n_G=g−1，g=0 时取 n_G=0。原刊的严格边界排除围长恰为 n_G 的候选。",
+        "correspondence": {
+          "conclusion": "对每个符合条件的 H，存在从 H 的顶点到 G 的顶点的保边单射。可以在宿主内以这些像顶点和像边组成与 H 同构的子图。",
+          "correspondence": "Lean 中的 ℵ₁ 着色存在性和 ℕ 着色不存在性共同给出宿主色数恰为 ℵ₁。有限 H 的扩展自然数色数等于 4 当且仅当基数色数等于 4。从文字门槛取 g=n_G+1，从任意 Lean 门槛取 n_G=g 即得两个整体命题互推。",
+          "definitions": "数学对象为无向简单图。色数是正常顶点着色可用颜色集的最小基数。候选图含圈时，围长是最短圈长度。子图副本由保边的顶点单射给出，像顶点之间可以有宿主的额外边。",
+          "hypotheses": "宿主 G 色数恰为 ℵ₁。先固定 G，再选自然数门槛，随后考虑全部有限简单图 H。每个 H 必须恰需四种色，且其每个圈长度严格大于同一个宿主门槛。",
+          "reviewer": "site-review-nWdsUmh87A38Ts-_uJj7Ctu9FCXt00rY-jwJOPAqFdU",
+          "scope": "本条目完整审查 Formal Conjectures 明定的有限候选版。原刊没有明写候选图的顶点范围。有限版的肯定答案只覆盖有限候选。若一个宿主在每个门槛都缺失某个有限候选，同一宿主也会否证仍包含全部这类有限候选的扩大版。",
+          "source_statement": "Erdős 1987 年原刊印刷第 224 页第 4 问倒数第二句说，每个 ℵ₁ 色数宿主大概包含所有四色数图，只要这些图的每个圈都长于 n_G。固定的 Formal Conjectures 声明明确将候选图限制为有限图。"
+        },
+        "dependencies": "核对 Erdős 1987 原刊第 224 页、固定提交的 Formal Conjectures 第 62 题第 90–103 行、该提交锁定的 Mathlib 着色、围长与副本定义，以及 Reiher v1 定理 3.2 和 3.19。奇圈定理只提供色数三的一族实例。",
+        "domains": "宿主顶点类型无有限性、连通性或指定基数假设，宿主限制施加在色数上。有限性只施加于候选图的顶点类型。两侧均为简单无向图。",
+        "evidence": {
+          "audit_sha256": "02966e4466b1f79a033990a51fed59134b66a5257ed61cc8b6df123abb94f11e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "89db875775d8156b8915aab861c2a475723b7bfb1dd6719d7d0e6609ef9e6095"
+        },
+        "nonvacuity": "第一不可数基数大小的完全图提供一个合格宿主。Reiher 定理 3.2 给出围长超过任意指定自然数且色数至少四的有限图。在该图取色数至少四的最小诱导子图，删除任一点后可三着色，补回该点最多需增一色，因此所得图恰为四色数，且围长仍超过原门槛。",
+        "preparer": "site-publication-fefec1b91425a86043257f12da3fdc151a838553",
+        "reviewer": "site-review-nWdsUmh87A38Ts-_uJj7Ctu9FCXt00rY-jwJOPAqFdU",
+        "source_sha256": "c14e097b7cf137af345e61ea7ab4df45c0202f6222e31e987cf406266621a720",
+        "target_digest": "cd02dbde17abd9728bd40e9a52ccb2f35c27a57874273102982b1f6d739d35cc"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 224, Problem 4, penultimate sentence. Explicit finite version in Formal Conjectures, Erdős Problem 62, large girth variant.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the high-girth embedding conjecture. Formal Conjectures explicitly states the finite version. Erdős, Hajnal, and Shelah proved that every graph of uncountable chromatic number contains all sufficiently long odd cycles.",
+        "revision": "fefec1b91425a86043257f12da3fdc151a838553",
+        "sha256": "c14e097b7cf137af345e61ea7ab4df45c0202f6222e31e987cf406266621a720"
+      },
+      "state": "ready",
+      "target_digest": "cd02dbde17abd9728bd40e9a52ccb2f35c27a57874273102982b1f6d739d35cc"
     }
   }
 }
