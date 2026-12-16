@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cd02dbde17abd9728bd40e9a52ccb2f35c27a57874273102982b1f6d739d35cc",
+      "source": {
+        "revision": "7ea4e34b3ee5daea5405cadd94e58a873eef1039",
+        "path": "README.md",
+        "sha256": "ba485d49ab79dee88100191c8dc0c7f243cdaf26ee912009c7461d43a2a0a652",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 224, Problem 4, penultimate sentence. Explicit finite version in Formal Conjectures, Erdős Problem 62, large girth variant.",
+        "prior_credit": "Paul Erdős proposed the high-girth embedding conjecture. Formal Conjectures explicitly states the finite version. Erdős, Hajnal, and Shelah proved that every graph of uncountable chromatic number contains all sufficiently long odd cycles."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every simple graph $G$ with $\\chi(G)=\\aleph_1$, does there exist a natural number $n_G$ such that every finite simple graph $H$ with $\\chi(H)=4$ and $\\operatorname{girth}(H)>n_G$ is isomorphic to a subgraph of $G$?",
+          "title": "Finite four-chromatic subgraphs of large girth (Erdős Problem 62)",
+          "value": "The finite version asks whether one threshold for each host guarantees copies of every finite four-chromatic graph beyond that threshold."
+        },
+        "zh": {
+          "statement": "对每个色数为 $\\aleph_1$ 的简单图 $G$，是否存在自然数 $n_G$，使得每个满足 $\\chi(H)=4$ 且 $\\operatorname{girth}(H)>n_G$ 的有限简单图 $H$ 都同构于 $G$ 的某个子图？",
+          "title": "色数为四的有限高围长图的嵌入（Erdős 第 62 题）",
+          "value": "有限版询问每个宿主图能否选定一个门槛，使围长超过门槛的每个色数为四的有限图都在其中有子图副本。"
+        }
+      }
+    }
+  }
 }
